@@ -1,0 +1,69 @@
+import Flickerlessly from '../../../utils/flickerlessly.js';
+// import asWebSdkUtils from '../../../utils/websdk-utils.js';
+
+/**
+ * {{testLabel}}: {{testName}} ({{variation}}: {{v-name}})
+ * by: YOUR NAME HERE ({{date}})
+ */
+
+const {{noDash testLabel}} = (function () {
+    /*
+    Constants
+    ========================================================================== */
+    const TEST_LABEL = '{{testLabel}}'; 
+    const TEST_NAME = '{{testName}}'; 
+    const VARIATION_LABEL = '{{variation}}'; 
+    const VARIATION_NAME = '{{v-name}}';
+    const FULL_TEST_LABEL = `${TEST_LABEL}-${VARIATION_LABEL}`;
+
+    // Ensure __ADS__ global object exists
+    window.__ADS__ = window.__ADS__ || {};
+
+    /*
+    Variation Changes
+    ========================================================================== */
+    const startExperiment = () => {
+        // put custom events here
+    };
+    
+    /*
+    Variation Initialization
+    ========================================================================== */
+    function init() {
+        window.__ADS__[FULL_TEST_LABEL] = {
+            testLabel: TEST_LABEL,
+            variationLabel: VARIATION_LABEL,
+            fullLabel: FULL_TEST_LABEL,
+            testName: TEST_NAME,
+            variationName: VARIATION_NAME,
+        };
+
+        document.documentElement.classList.add(TEST_LABEL);
+
+        /*
+        Test Activation
+        ========================================================================== */
+        Flickerlessly.onReady({
+            selector: 'body', // Change this to your actual target selector
+            success: function () {
+                startExperiment()
+            },
+            persist: false // Set to true if you need to keep checking
+        });  
+    }
+
+    /*
+    Helper Functions
+    ========================================================================== */
+    return {
+        activate: function() {
+            /*
+            Test Initialization
+            ========================================================================== */
+            init()          
+        }
+    }
+
+})();
+
+{{noDash testLabel}}.activate()
